@@ -51,5 +51,4 @@ streamlit run app.py
 
 ![image_kensaku](image_kensaku.png)
 
-<!-- 幅を指定したい場合の代替（HTML） -->
-<img src="assets/image_kensaku.png" alt="image_kensaku" width="600"/>
+
