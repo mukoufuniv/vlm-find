@@ -25,6 +25,7 @@
 ```bash
 python vision_runner.py
 
+
 2. 動画ファイルから検出ログを出力（評価用CSV）
 ```bash
 python vision_runner_eval.py --video path/to/video.mp4 --out_csv detections.csv
