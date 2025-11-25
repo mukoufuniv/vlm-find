@@ -1,0 +1,6 @@
+{
+  "tau_sec": 0.5,
+  "episode_success_last@1": 0.5,
+  "false_alarms_per_hour_on_negative": null,
+  "num_episodes_scored": 2
+}

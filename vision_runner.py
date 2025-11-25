@@ -7,7 +7,7 @@ import database
 from vision import VLM_Detector
 import numpy as np
 
-VIDEO_STREAM_URL = 'http://192.168.11.6:8080/video'
+VIDEO_STREAM_URL = ''  # ここに映像ストリームのURLを設定（未設定の場合はローカルカメラを使用）
 
 def run_vision_process():
     """Webカメラを起動し、映像の解析とDBへの保存を続ける"""
@@ -40,7 +40,12 @@ def run_vision_process():
     print(">>> 映像解析プロセスを開始しました。 <<<")
     print(">>> 映像ウィンドウを選択して 'q' キーを押すと終了します。 <<<")
 
+    frame_count = 0
+    total_processing_time = 0  # 処理時間の合計を記録
+
     while True:
+        start_time = time.time()  # 処理開始時刻を記録
+
         ret, frame = cap.read()
         if not ret:
             print("エラー: フレームを読み込めませんでした。")
@@ -58,6 +63,15 @@ def run_vision_process():
 
         # "Live Vision Feed"という名前のウィンドウに映像を表示
         cv2.imshow('Live Vision Feed', display_frame)
+
+        # 処理時間を計測
+        processing_time = time.time() - start_time
+        total_processing_time += processing_time
+        frame_count += 1
+
+        # 平均FPSを計算して表示
+        avg_fps = frame_count / total_processing_time
+        print(f"平均FPS: {avg_fps:.2f}")
 
         # 'q'キーが押されたらループを抜ける
         if cv2.waitKey(1) & 0xFF == ord('q'):

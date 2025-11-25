@@ -1,0 +1,15 @@
+{
+  "tau_sec": 1.0,
+  "collapse_gap_sec": 0.5,
+  "link_tolerance_sec": 0.5,
+  "episode_success_last@1": 0.5,
+  "episode_recall": 1.0,
+  "first_detection_delay_sec": {
+    "mean": 0.0385,
+    "median": 0.0385,
+    "p90": 0.077
+  },
+  "last_error_mae_sec": 0.98,
+  "false_alarms_per_hour_on_negative": null,
+  "num_episodes_scored": 2
+}

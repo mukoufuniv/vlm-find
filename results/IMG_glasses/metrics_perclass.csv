@@ -1,0 +1,3 @@
+class,appears_gt,appears_pred,t_on_gt,t_off_gt,t_last_gt,t_last_pred,last_error_sec,success_last@tau,episode_recall,n_detections_total,n_intervals
+glasses,1,1,0.38,1.41,1.41,3.333,1.9230000000000003,0,1,40,2
+glasses,1,1,2.84,3.37,3.37,3.333,0.03699999999999992,1,1,40,2

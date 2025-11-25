@@ -15,3 +15,43 @@ venv/
 # IDE/エディタ設定
 .vscode/
 .idea/
+
+# 検証動画
+Video/
+Video_exp
+
+# アノテーションフォルダ
+sample_annotations/
+GT/
+PBL_eval/
+
+# 実行結果
+log/
+log2
+log3
+
+# 検証結果
+metrics/
+metrics2/
+metrics3/
+
+# config
+config/
+
+# その他一時ファイル
+IMG_glasses_tuned/
+sample_detections.csv
+first.jsonl
+glasses1.jsonl
+IMG_2515.jsonl
+IMG_2519_glasses_4.jsonl
+key_test.jsonl
+sample_eva_results.json
+time.jsonl
+wallet_test.jsonl
+annotations_IMG_2515_glasses.csv
+1.jsonl
+all.jsonl
+detected_detailed.py
+detect_objects.py
+main.py
