@@ -24,7 +24,17 @@
 1. データベース初期化・ライブ解析（カメラ）
 ```bash
 python vision_runner.py
+```
 
+IPカメラを使う場合（URLはCLIで指定）
+```bash
+python vision_runner.py --stream-url "http://192.168.1.5:8080/video"
+```
+
+ネットワーク遅延が大きい場合（入力側を制限）
+```bash
+python vision_runner.py --stream-url "http://192.168.1.5:8080/video" --input-fps 5 --input-width 640 --input-height 360 --buffer-size 1 --drop-old-frames --max-frame-drops 10
+```
 
 2. 動画ファイルから検出ログを出力（評価用CSV）
 ```bash
@@ -34,6 +44,13 @@ python vision_runner_eval.py --video path/to/video.mp4 --out_csv detections.csv
 3. Web UI（Streamlit）で検出履歴を検索
 ```bash
 streamlit run app.py
+```
+
+4. カメラ接続テスト
+```bash
+python camera_test.py
+python camera_test.py --stream-url "http://192.168.1.5:8080/video"
+python camera_test.py --stream-url "http://192.168.1.5:8080/video" --input-fps 5 --input-width 640 --input-height 360 --buffer-size 1
 ```
 
 ## config.py の主な設定
@@ -51,5 +68,3 @@ streamlit run app.py
 ## 実際の画像プレビュー
 
 ![image_kensaku](image_kensaku.png)
-
-

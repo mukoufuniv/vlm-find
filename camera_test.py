@@ -1,35 +1,85 @@
 import cv2
+import argparse
+import config
 
-# -------------------------------------------------------------------
-# ▼▼▼▼▼ ここに、あなたのスマートフォンのIPカメラアプリが表示したURLを入力してください ▼▼▼▼▼
-# 例: 'http://192.168.1.5:8080/video'
-VIDEO_STREAM_URL = ''
-# ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="ローカルカメラまたはIPカメラ接続を確認するテストです。"
+    )
+    parser.add_argument(
+        "--stream-url",
+        type=str,
+        default="",
+        help="IPカメラの映像URL（例: http://192.168.1.5:8080/video）",
+    )
+    parser.add_argument(
+        "--camera-id",
+        type=int,
+        default=config.WEBCAM_DEVICE_ID,
+        help="ローカルカメラのデバイスID（URL未指定時に使用）",
+    )
+    parser.add_argument(
+        "--input-fps",
+        type=float,
+        default=config.INPUT_STREAM_FPS,
+        help="入力ストリームに要求するFPS（0以下で未指定）",
+    )
+    parser.add_argument(
+        "--input-width",
+        type=int,
+        default=config.INPUT_FRAME_WIDTH,
+        help="入力フレーム幅（0以下で未指定）",
+    )
+    parser.add_argument(
+        "--input-height",
+        type=int,
+        default=config.INPUT_FRAME_HEIGHT,
+        help="入力フレーム高さ（0以下で未指定）",
+    )
+    parser.add_argument(
+        "--buffer-size",
+        type=int,
+        default=config.CAPTURE_BUFFER_SIZE,
+        help="OpenCVキャプチャバッファサイズ（0以下で未指定）",
+    )
+    return parser.parse_args()
+
+def apply_capture_settings(cap, input_fps=0.0, input_width=0, input_height=0, buffer_size=0):
+    if buffer_size > 0:
+        cap.set(cv2.CAP_PROP_BUFFERSIZE, int(buffer_size))
+    if input_fps > 0:
+        cap.set(cv2.CAP_PROP_FPS, float(input_fps))
+    if input_width > 0:
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, int(input_width))
+    if input_height > 0:
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, int(input_height))
 
 def main():
-    """指定されたURLまたはローカルカメラの映像を表示するテストプログラム"""
+    """CLI引数で指定されたURLまたはローカルカメラの映像を表示するテストプログラム"""
+    args = parse_args()
+    using_ip_camera = bool(args.stream_url)
 
-    print("使用するカメラを選択してください:")
-    print("  1. ローカルカメラ")
-    print("  2. IPカメラ")
-    choice = input("選択 (1 または 2): ").strip()
-
-    if choice == '1':
-        print("ローカルカメラを使用します。")
-        cap = cv2.VideoCapture(0)  # ローカルカメラを使用
-    elif choice == '2':
-        print(f"接続先のURL: {VIDEO_STREAM_URL}")
+    if using_ip_camera:
+        print(f"接続先のURL: {args.stream_url}")
         print("IPカメラに接続を試みています...")
-        cap = cv2.VideoCapture(VIDEO_STREAM_URL)  # IPカメラを使用
+        cap = cv2.VideoCapture(args.stream_url)
     else:
-        print("無効な選択です。プログラムを終了します。")
-        return
+        print(f"ローカルカメラを使用します。(camera-id={args.camera_id})")
+        cap = cv2.VideoCapture(args.camera_id)
+
+    apply_capture_settings(
+        cap,
+        input_fps=args.input_fps,
+        input_width=args.input_width,
+        input_height=args.input_height,
+        buffer_size=args.buffer_size,
+    )
 
     # 接続チェック
     if not cap.isOpened():
         print("--------------------------------------------------")
         print("エラー: カメラに接続できませんでした。")
-        if choice == '2':
+        if using_ip_camera:
             print("以下の点を確認してください：")
             print("  1. URLが正しいか（コピー＆ペーストがおすすめです）")
             print("  2. スマートフォンとPCが同じWi-Fiに接続されているか")

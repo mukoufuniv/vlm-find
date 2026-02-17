@@ -8,10 +8,21 @@ COLORS = ['red', 'blue', 'green', 'yellow', 'purple', 'orange']
 
 # --- Webカメラ設定を追加 ---
 WEBCAM_DEVICE_ID = 0  
-PROCESSING_FPS = 3    
+PROCESSING_FPS = 2    
 OBJECT_TRACKING_THRESHOLD_PIXELS = 400 
 
 FRAMES_TO_CONSIDER_DISAPPEARED = 5
+
+# --- 入力ストリーム制御（ネットワーク遅延対策） ---
+# 0以下は「設定しない」。IPカメラ側が非対応の場合、値は反映されません。
+INPUT_STREAM_FPS = 0
+INPUT_FRAME_WIDTH = 0
+INPUT_FRAME_HEIGHT = 0
+CAPTURE_BUFFER_SIZE = 1
+
+# Trueの場合、処理直前に古いフレームを捨てて遅延を抑える
+DROP_OLD_FRAMES = True
+MAX_FRAME_DROPS = 5
 
 
 # 記録したいオブジェクトのキーワードを列挙します。
